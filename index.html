@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAYRA — Premium Lounge & Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page">
+
+    <section class="hero">
+        <header class="header">
+            <div class="container header__inner">
+                <span class="header__logo">WAYRA</span>
+                <button class="header__cart-btn" id="cartBtn">
+                    Корзина <span class="header__cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </header>
+        <div class="hero__content container">
+            <h1 class="hero__title">Искусство вкуса в каждой детали</h1>
+            <p class="hero__subtitle">Авторская кухня, премиальные ингредиенты и атмосфера изысканного комфорта.</p>
+            <a href="#menu-section" class="hero__btn">Открыть меню</a>
+        </div>
+    </section>
+
+    <main class="main" id="menu-section">
+        <section class="filters container">
+            <h2 class="filters__title">Онлайн-заказ из меню</h2>
+            <div class="filters__wrapper">
+                <div class="filters__group filters__group--grow">
+                    <input type="text" class="filters__input" id="searchInput" placeholder="Поиск любимого блюда...">
+                </div>
+                <div class="filters__group">
+                    <select class="filters__select" id="categorySelect">
+                        <option value="all">Все категории</option>
+                        <option value="meat">Премиум Мясо</option>
+                        <option value="vegan">Легкие салаты</option>
+                        <option value="drinks">Фирменные напитки</option>
+                    </select>
+                </div>
+                <div class="filters__group">
+                    <select class="filters__select" id="sortSelect">
+                        <option value="default">По умолчанию</option>
+                        <option value="asc">Цена: по возрастанию</option>
+                        <option value="desc">Цена: по убыванию</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="menu container">
+            <div class="grid-12" id="menuGrid">
+                </div>
+        </section>
+
+        <dialog class="modal" id="cartModal">
+            <div class="modal__content">
+                <button class="modal__close" id="closeCart">&times;</button>
+                <h2 class="modal__title">Ваш заказ</h2>
+                
+                <div class="modal__cart-items" id="cartItemsList"></div>
+                <div class="modal__total">Итого к оплате: <span id="cartTotal">0</span> ₸</div>
+
+                <form class="form" id="orderForm" novalidate>
+                    <div class="form__group">
+                        <label class="form__label" for="userName">Ваше имя</label>
+                        <input class="form__input" type="text" id="userName" name="userName" placeholder="Александр">
+                        <span class="form__error" id="nameError"></span>
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="userPhone">Номер телефона</label>
+                        <input class="form__input" type="tel" id="userPhone" name="userPhone" placeholder="+7()">
+                        <span class="form__error" id="phoneError"></span>
+                    </div>
+                    <button class="form__submit" type="submit">Оформить доставку</button>
+                </form>
+            </div>
+        </dialog>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
